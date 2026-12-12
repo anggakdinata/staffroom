@@ -360,45 +360,11 @@
         frame.removeAttribute("srcdoc");
         frame.src = slide.url;
         status.textContent =
-          `${index + 1}/${slides.length}: ${slide.url}`;
+        `${index + 1}/${slides.length}: ${slide.title || slide.url}`;
       }
 
       remainingMs = slide.seconds * 1000;
       scheduleNext();
-    }
-
-    // Instagram tidak mengizinkan profilnya ditampilkan dalam iframe.
-    function instagramProfileHtml() {
-      return `<!doctype html>
-        <html lang="id"><head><meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <style>
-          * { box-sizing: border-box; }
-          body {
-            margin: 0; min-height: 100vh; display: grid;
-            place-items: center; padding: 30px;
-            background: #121a2c; color: white;
-            font-family: system-ui, sans-serif;
-          }
-          .profile { max-width: 500px; text-align: center; }
-          .icon { font-size: 74px; color: #f39bc2; }
-          h1 { font-size: clamp(22px, 3vw, 36px); }
-          p { line-height: 1.6; color: #c7d0df; }
-          a {
-            display: inline-block; margin-top: 18px; padding: 13px 22px;
-            border-radius: 10px; background: #e1306c; color: white;
-            text-decoration: none; font-weight: 700;
-          }
-          a:hover { background: #bf2057; }
-        </style></head><body>
-          <div class="profile">
-            <div class="icon" aria-hidden="true">◎</div>
-            <h1>Instagram @pln_puslitbang</h1>
-            <p>Kunjungi homepage akun PLN Puslitbang.</p>
-            <a href="${instagramProfileUrl}" target="_blank"
-               rel="noopener noreferrer">Buka homepage Instagram ↗</a>
-          </div>
-        </body></html>`;
     }
 
     document.getElementById("prev").onclick = () => showSlide(index - 1);
