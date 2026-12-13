@@ -425,8 +425,6 @@
           },
           onStateChange(event) {
             if (!anthemActive) return;
-            if (event.data === YT.PlayerState.CUED) {
-              event.target.setShuffle(true); } else
             if (event.data === YT.PlayerState.PLAYING) {
               clearTimeout(anthemWatchdog);
               $("anthem-message").textContent = "Indonesia Raya sedang diputar";
