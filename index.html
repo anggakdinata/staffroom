@@ -70,13 +70,193 @@
       border-left: 1px solid rgba(255,255,255,.18);
       background: #163d62;
     }
-    .sky {
+
+    .sky-scene {
       position: absolute;
       inset: 0;
       z-index: -2;
-      background: linear-gradient(#226399, #55a0c4 60%, #8bb7cc);
-      transition: background 1s;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        #1e4a72,
+        #487b9b 55%,
+        #566f77
+      );
+      transition: background 1s ease;
     }
+
+    .theme-clear .sky-scene {
+      background: linear-gradient(
+        180deg, #185894, #48a4d7 60%, #a5d5ed
+      );
+    }
+    .theme-partly .sky-scene {
+      background: linear-gradient(
+        180deg, #286491, #6aa6c9 60%, #b2cddb
+      );
+    }
+    .theme-cloudy .sky-scene {
+      background: linear-gradient(
+        180deg, #384e69, #718ba2 60%, #a3adb8
+      );
+    }
+    .theme-rain .sky-scene {
+      background: linear-gradient(
+        180deg, #172b43, #385a71 60%, #657a85
+      );
+    }
+    .theme-storm .sky-scene {
+      background: linear-gradient(
+        180deg, #101d34, #343e5b 60%, #4e6380
+      );
+    }
+    .theme-fog .sky-scene {
+      background: linear-gradient(
+        180deg, #40576b, #9babb6 70%, #c3ced0
+      );
+    }
+    .theme-snow .sky-scene {
+      background: linear-gradient(
+        180deg, #3f6d99, #a2bdcf 70%, #dce5e9
+      );
+    }
+    .sidebar.night .sky-scene {
+      background: linear-gradient(
+        180deg, #09142b, #152e50 58%, #294760
+      );
+    }
+
+    .sky-orb {
+      position: absolute;
+      top: 53%;
+      right: 16%;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #ffe7a2;
+      box-shadow: 0 0 36px 18px rgba(255, 220, 131, .42);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .theme-clear .sky-orb,
+    .theme-partly .sky-orb {
+      opacity: 1;
+    }
+    .sidebar.night .sky-orb {
+      opacity: 1;
+      width: 54px;
+      height: 54px;
+      background: #e8efff;
+      box-shadow: 0 0 26px 8px rgba(212, 231, 255, .28);
+    }
+
+    .sky-cloud {
+      position: absolute;
+      width: 165px;
+      height: 80px;
+      background:
+        radial-gradient(
+          ellipse at 29% 62%,
+          var(--cloud) 0 25%,
+          transparent 26%
+        ),
+        radial-gradient(
+          ellipse at 54% 43%,
+          var(--cloud) 0 34%,
+          transparent 35%
+        ),
+        radial-gradient(
+          ellipse at 75% 64%,
+          var(--cloud) 0 25%,
+          transparent 26%
+        );
+      filter: blur(2px);
+      opacity: 0;
+      animation: cloud-drift 15s ease-in-out infinite alternate;
+    }
+    .cloud-one {
+      top: 58%;
+      left: -20%;
+    }
+    .cloud-two {
+      top: 69%;
+      right: -31%;
+      transform: scale(.8);
+      animation-delay: -7s;
+    }
+    .theme-partly { --cloud: #e4eaf0; }
+    .theme-cloudy,
+    .theme-fog { --cloud: #b9c4cc; }
+    .theme-rain,
+    .theme-storm { --cloud: #708498; }
+    .theme-snow { --cloud: #ecf4f8; }
+
+    .theme-partly .sky-cloud,
+    .theme-cloudy .sky-cloud,
+    .theme-rain .sky-cloud,
+    .theme-storm .sky-cloud,
+    .theme-fog .sky-cloud,
+    .theme-snow .sky-cloud {
+      opacity: .95;
+    }
+    .theme-fog .sky-cloud { filter: blur(14px); }
+
+    .sky-rain {
+      position: absolute;
+      inset: 48% 0 0;
+      opacity: 0;
+      background: repeating-linear-gradient(
+        110deg,
+        transparent 0 14px,
+        rgba(185, 224, 255, .5) 15px 16px,
+        transparent 17px 32px
+      );
+      mask-image: linear-gradient(transparent, black 23%);
+      animation: rainfall .8s linear infinite;
+    }
+    .theme-rain .sky-rain,
+    .theme-storm .sky-rain {
+      opacity: .62;
+    }
+
+    .sky-lightning {
+      position: absolute;
+      top: 70%;
+      left: 52%;
+      width: 42px;
+      height: 100px;
+      opacity: 0;
+      background: #fff6bc;
+      clip-path: polygon(
+        48% 0, 10% 52%, 45% 52%, 25% 100%,
+        95% 40%, 57% 40%, 76% 0
+      );
+    }
+    .theme-storm .sky-lightning {
+      animation: lightning 7s infinite;
+    }
+
+    @keyframes cloud-drift {
+      to { translate: 22px 0; }
+    }
+    @keyframes rainfall {
+      to { background-position: -34px 50px; }
+    }
+    @keyframes lightning {
+      0%, 86%, 89%, 93%, 100% { opacity: 0; }
+      87%, 91% { opacity: .85; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sky-cloud,
+      .sky-rain,
+      .sky-lightning {
+        animation: none;
+      }
+      .theme-storm .sky-lightning {
+        opacity: .55;
+      }
+    }
+
     .sidebar::after {
       position: absolute;
       inset: 0;
@@ -89,11 +269,6 @@
       );
       pointer-events: none;
     }
-    .sidebar.night .sky { background: linear-gradient(#09152c, #183456, #335675); }
-    .sidebar.rain .sky { background: linear-gradient(#17283d, #3c6278, #708897); }
-    .sidebar.cloudy .sky { background: linear-gradient(#344d68, #7190a6, #a3b4bd); }
-    .sidebar.storm .sky { background: linear-gradient(#101a30, #343e5a, #536982); }
-    .sidebar.fog .sky { background: linear-gradient(#435c6d, #9aadb8, #c1ccd1); }
 
     .identity { display: flex; align-items: center; gap: 11px; }
     .identity img { width: 50px; height: 50px; object-fit: contain; flex-shrink: 0; }
@@ -240,7 +415,13 @@
   </main>
 
   <aside id="sidebar" class="sidebar">
-    <div class="sky" aria-hidden="true"></div>
+    <div class="sky-scene" aria-hidden="true">
+      <div class="sky-orb"></div>
+      <div class="sky-cloud cloud-one"></div>
+      <div class="sky-cloud cloud-two"></div>
+      <div class="sky-rain"></div>
+      <div class="sky-lightning"></div>
+    </div>
 
     <header class="identity">
       <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Logo_PLN_%28cropped%29.svg"
@@ -453,6 +634,7 @@
 
     function startMusicPlayer() {
       if (!youtubeReady || musicPlayer || !$("music-widget").open) return;
+      let shuffleApplied = false;
 
       musicPlayer = new YT.Player("music-player", {
         width: "100%",
@@ -466,6 +648,15 @@
           rel: 0
         },
         events: {
+          onReady(event) {
+            event.target.cuePlaylist({ listType: "playlist", list: musicPlaylistId });
+          },
+          onStateChange(event) {
+            if (event.data === YT.PlayerState.CUED && !shuffleApplied) {
+              shuffleApplied = true;
+              event.target.setShuffle(true);
+            }
+          },
           onError() {
             document.querySelector(".music-widget a").textContent =
               "Pemutar tidak tersedia; buka playlist di YouTube Music ↗";
@@ -595,12 +786,20 @@
 
     function updateSky(code) {
       const sidebar = $("sidebar");
-      sidebar.classList.remove("rain", "cloudy", "storm", "fog");
-      if ([95, 96, 99].includes(code)) sidebar.classList.add("storm");
-      else if ([45, 48].includes(code)) sidebar.classList.add("fog");
-      else if ([3].includes(code)) sidebar.classList.add("cloudy");
+      const themes = [
+        "theme-clear", "theme-partly", "theme-cloudy", "theme-rain",
+        "theme-storm", "theme-fog", "theme-snow"
+      ];
+      sidebar.classList.remove(...themes);
+      let theme = "theme-cloudy";
+      if (code === 0) theme = "theme-clear";
+      else if ([1, 2].includes(code)) theme = "theme-partly";
+      else if ([45, 48].includes(code)) theme = "theme-fog";
+      else if ([95, 96, 99].includes(code)) theme = "theme-storm";
       else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code))
-        sidebar.classList.add("rain");
+        theme = "theme-rain";
+      else if ([71, 73, 75, 77, 85, 86].includes(code)) theme = "theme-snow";
+      sidebar.classList.add(theme);
     }
 
     async function updateWeather() {
