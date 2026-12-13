@@ -500,7 +500,7 @@
       <div id="weather-location">Jakarta</div>
 
       <div class="hourly-heading">
-        Peluang hujan per jam · 12 jam ke depan
+        Peluang hujan per jam · 8 jam ke depan
       </div>
 
       <div id="weather-hourly" class="hourly-list"
@@ -1019,9 +1019,9 @@
 
       // Sekali sehari pada pukul 10.00.10 WIB.
       if (
-        parts.hour === "09" &&
+        parts.hour === "10" &&
         parts.minute === "00" &&
-        Number(parts.second) >= 10
+        Number(parts.second) >= 00
       ) {
         startAnthem(dateKey);
       }
