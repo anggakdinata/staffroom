@@ -26,7 +26,7 @@
       visibility: hidden;
       pointer-events: none;
     }
-    .slide-frame.active { visibility: visible; pointer-events: auto; }
+    .slide-frame.active { visibility: visible; pointer-s: auto; }
 
     .controls {
       position: absolute;
@@ -87,7 +87,7 @@
         rgba(7,25,45,.62) 50%,
         rgba(5,14,29,.76)
       );
-      pointer-events: none;
+      pointer-s: none;
     }
     .sidebar.night .sky { background: linear-gradient(#09152c, #183456, #335675); }
     .sidebar.rain .sky { background: linear-gradient(#17283d, #3c6278, #708897); }
@@ -397,7 +397,7 @@
         console.error("Fullscreen tidak tersedia:", error);
       }
     };
-    document.addEventListener("fullscreenchange", () => {
+    document.addListener("fullscreenchange", () => {
       $("fs").textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
     });
 
@@ -416,15 +416,16 @@
         width: "100%",
         height: "100%",
         playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
-        events: {
-          onReady(event) {
+        s: {
+          onReady() {
             event.target.getIframe().setAttribute(
               "allow", "autoplay; encrypted-media; fullscreen; picture-in-picture"
             );
             event.target.playVideo();
           },
           onStateChange(event) {
-            event.target.setShuffle(true);
+            if (event.data === YT.PlayerState.CUED) {
+              event.target.setShuffle(true); }
             if (!anthemActive) return;
             if (event.data === YT.PlayerState.PLAYING) {
               clearTimeout(anthemWatchdog);
