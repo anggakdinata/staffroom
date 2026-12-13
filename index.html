@@ -6,136 +6,80 @@
   <title>WORKING SPACE RISTEK TND | PLN PUSLITBANG</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #111;
-      color: #fff;
+      width: 100%; height: 100%; overflow: hidden;
+      background: #111; color: #fff;
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    body {
-      display: flex;
-    }
+    body { display: flex; }
 
     .viewer {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      height: 100%;
+      position: relative; flex: 1; min-width: 0; height: 100%;
     }
 
     iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
+      display: block; width: 100%; height: 100%; border: 0;
     }
 
-    /* Setiap slide memiliki iframe sendiri yang tetap berada di halaman. */
     .slide-frame {
-      position: absolute;
-      inset: 0;
-      visibility: hidden;
-      pointer-events: none;
+      position: absolute; inset: 0;
+      visibility: hidden; pointer-events: none;
     }
 
     .slide-frame.is-active {
-      visibility: visible;
-      pointer-events: auto;
+      visibility: visible; pointer-events: auto;
     }
 
     .anthem-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
+      position: absolute; inset: 0; z-index: 20;
+      display: flex; flex-direction: column;
       background: #05070c;
     }
 
     .anthem-overlay[hidden],
-    .anthem-actions [hidden] {
-      display: none;
-    }
+    .anthem-actions [hidden] { display: none; }
 
-    .anthem-video {
-      flex: 1;
-      min-height: 0;
-    }
-
-    .anthem-video iframe {
-      width: 100%;
-      height: 100%;
-    }
+    .anthem-video { flex: 1; min-height: 0; }
+    .anthem-video iframe { width: 100%; height: 100%; }
 
     .anthem-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      min-height: 65px;
-      padding: 10px 20px;
-      text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 12px; min-height: 65px;
+      padding: 10px 20px; text-align: center;
       background: #111c30;
     }
 
-    .anthem-actions p {
-      margin-right: 12px;
-    }
-
-    .anthem-actions a {
-      color: #b7d9ff;
-    }
+    .anthem-actions p { margin-right: 12px; }
+    .anthem-actions a { color: #b7d9ff; }
 
     .sidebar {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      width: 260px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-      padding: 28px 20px;
-      background: #1a1a1a;
-      border-left: 1px solid #333;
+      position: relative; isolation: isolate; overflow: hidden;
+      width: 260px; flex-shrink: 0; display: flex;
+      flex-direction: column; gap: 30px; padding: 28px 20px;
+      background: #1a1a1a; border-left: 1px solid #333;
     }
 
     .sky-scene {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
+      position: absolute; inset: 0; z-index: -2;
       pointer-events: none;
       background: linear-gradient(
-        180deg,
-        #1e4a72,
-        #487b9b 55%,
-        #566f77
+        180deg, #1e4a72, #487b9b 55%, #566f77
       );
       transition: background 1s ease;
     }
 
     .sidebar::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
+      content: ""; position: absolute; inset: 0; z-index: -1;
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(7, 20, 36, .78) 0%,
-        rgba(8, 21, 37, .61) 42%,
-        rgba(5, 14, 28, .38) 75%,
-        rgba(5, 14, 28, .65) 100%
+        rgba(7,20,36,.78) 0%,
+        rgba(8,21,37,.61) 42%,
+        rgba(5,14,28,.38) 75%,
+        rgba(5,14,28,.65) 100%
       );
     }
 
@@ -188,35 +132,24 @@
     }
 
     .sky-orb {
-      position: absolute;
-      top: 53%;
-      right: 16%;
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
+      position: absolute; top: 53%; right: 16%;
+      width: 76px; height: 76px; border-radius: 50%;
       background: #ffe7a2;
-      box-shadow: 0 0 36px 18px rgba(255, 220, 131, .42);
-      opacity: 0;
-      transition: opacity 1s ease;
+      box-shadow: 0 0 36px 18px rgba(255,220,131,.42);
+      opacity: 0; transition: opacity 1s ease;
     }
 
     .theme-clear .sky-orb,
-    .theme-partly .sky-orb {
-      opacity: 1;
-    }
+    .theme-partly .sky-orb { opacity: 1; }
 
     .sidebar.night .sky-orb {
-      opacity: 1;
-      width: 54px;
-      height: 54px;
+      opacity: 1; width: 54px; height: 54px;
       background: #e8efff;
-      box-shadow: 0 0 26px 8px rgba(212, 231, 255, .28);
+      box-shadow: 0 0 26px 8px rgba(212,231,255,.28);
     }
 
     .sky-cloud {
-      position: absolute;
-      width: 165px;
-      height: 80px;
+      position: absolute; width: 165px; height: 80px;
       background:
         radial-gradient(
           ellipse at 29% 62%,
@@ -233,40 +166,21 @@
           var(--cloud) 0 25%,
           transparent 26%
         );
-      filter: blur(2px);
-      opacity: 0;
+      filter: blur(2px); opacity: 0;
       animation: cloud-drift 15s ease-in-out infinite alternate;
     }
 
-    .cloud-one {
-      top: 58%;
-      left: -20%;
-    }
+    .cloud-one { top: 58%; left: -20%; }
 
     .cloud-two {
-      top: 69%;
-      right: -31%;
-      transform: scale(.8);
+      top: 69%; right: -31%; transform: scale(.8);
       animation-delay: -7s;
     }
 
-    .theme-partly {
-      --cloud: #e4eaf0;
-    }
-
-    .theme-cloudy,
-    .theme-fog {
-      --cloud: #b9c4cc;
-    }
-
-    .theme-rain,
-    .theme-storm {
-      --cloud: #708498;
-    }
-
-    .theme-snow {
-      --cloud: #ecf4f8;
-    }
+    .theme-partly { --cloud: #e4eaf0; }
+    .theme-cloudy, .theme-fog { --cloud: #b9c4cc; }
+    .theme-rain, .theme-storm { --cloud: #708498; }
+    .theme-snow { --cloud: #ecf4f8; }
 
     .theme-partly .sky-cloud,
     .theme-cloudy .sky-cloud,
@@ -277,18 +191,14 @@
       opacity: .95;
     }
 
-    .theme-fog .sky-cloud {
-      filter: blur(14px);
-    }
+    .theme-fog .sky-cloud { filter: blur(14px); }
 
     .sky-rain {
-      position: absolute;
-      inset: 48% 0 0;
-      opacity: 0;
+      position: absolute; inset: 48% 0 0; opacity: 0;
       background: repeating-linear-gradient(
         110deg,
         transparent 0 14px,
-        rgba(185, 224, 255, .5) 15px 16px,
+        rgba(185,224,255,.5) 15px 16px,
         transparent 17px 32px
       );
       mask-image: linear-gradient(transparent, black 23%);
@@ -296,17 +206,11 @@
     }
 
     .theme-rain .sky-rain,
-    .theme-storm .sky-rain {
-      opacity: .62;
-    }
+    .theme-storm .sky-rain { opacity: .62; }
 
     .sky-lightning {
-      position: absolute;
-      top: 70%;
-      left: 52%;
-      width: 42px;
-      height: 100px;
-      opacity: 0;
+      position: absolute; top: 70%; left: 52%;
+      width: 42px; height: 100px; opacity: 0;
       background: #fff6bc;
       clip-path: polygon(
         48% 0, 10% 52%, 45% 52%, 25% 100%,
@@ -334,105 +238,127 @@
     @media (prefers-reduced-motion: reduce) {
       .sky-cloud,
       .sky-rain,
-      .sky-lightning {
-        animation: none;
-      }
+      .sky-lightning { animation: none; }
 
-      .theme-storm .sky-lightning {
-        opacity: .55;
-      }
+      .theme-storm .sky-lightning { opacity: .55; }
     }
 
     .identity {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex; align-items: center; gap: 12px;
     }
 
     .pln-logo {
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-      object-fit: contain;
+      width: 54px; height: 54px;
+      flex-shrink: 0; object-fit: contain;
     }
 
     .identity h1 {
-      font-size: 1.1rem;
-      line-height: 1.25;
+      font-size: 1.1rem; line-height: 1.25;
     }
 
     .identity p {
-      margin-top: 4px;
-      color: #bbb;
-      font-size: .85rem;
+      margin-top: 4px; color: #bbb; font-size: .85rem;
     }
 
     .section-label {
-      margin-bottom: 10px;
-      color: #999;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .12em;
+      margin-bottom: 10px; color: #999; font-size: .75rem;
+      font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase;
     }
 
     #clock {
-      font-size: 2.5rem;
-      font-weight: 700;
+      font-size: 2.5rem; font-weight: 700;
       font-variant-numeric: tabular-nums;
-      letter-spacing: .02em;
-      white-space: nowrap;
+      letter-spacing: .02em; white-space: nowrap;
     }
 
     #day {
-      margin-top: 10px;
-      font-size: 1.1rem;
-      font-weight: 600;
+      margin-top: 10px; font-size: 1.1rem; font-weight: 600;
     }
 
     #date {
-      margin-top: 4px;
-      color: #bbb;
-      font-size: .95rem;
+      margin-top: 4px; color: #bbb; font-size: .95rem;
     }
 
     .weather {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
       padding-top: 22px;
       border-top: 1px solid #333;
     }
 
+    .hourly-heading {
+      margin-top: 18px;
+      margin-bottom: 8px;
+      color: #d5e5f6;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .hourly-list {
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding-right: 4px;
+    }
+
+    .hourly-row {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 38px;
+      align-items: center;
+      gap: 6px;
+      min-height: 29px;
+      font-size: .76rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hourly-row time { white-space: nowrap; }
+    .hourly-row strong { text-align: right; }
+
+    .hourly-track {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.2);
+    }
+
+    .hourly-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: #7acbff;
+    }
+
+    .hourly-tomorrow {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      color: #bbd4ea;
+      font-size: .72rem;
+    }
+
     #weather-condition {
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1.05rem; font-weight: 600;
     }
 
     #weather-temperature {
-      margin-top: 8px;
-      font-size: 2rem;
-      font-weight: 700;
+      margin-top: 8px; font-size: 2rem; font-weight: 700;
     }
 
     #weather-location,
     #weather-rain,
     #weather-updated {
-      margin-top: 6px;
-      color: #aaa;
-      font-size: .85rem;
+      margin-top: 6px; color: #aaa; font-size: .85rem;
     }
 
     button {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border: 1px solid #555;
-      border-radius: 6px;
-      background: #2b2b2b;
-      color: #fff;
-      cursor: pointer;
+      flex-shrink: 0; padding: 4px 10px;
+      border: 1px solid #555; border-radius: 6px;
+      background: #2b2b2b; color: #fff; cursor: pointer;
     }
 
-    button:hover {
-      background: #444;
-    }
+    button:hover { background: #444; }
 
     .manual-anthem {
       align-self: flex-end;
@@ -448,103 +374,53 @@
       background: #156399;
     }
 
-    .manual-anthem:hover {
-      background: #227bb7;
-    }
+    .manual-anthem:hover { background: #227bb7; }
 
     .manual-anthem .play-symbol {
-      font-size: 14px;
-      line-height: 1;
+      font-size: 14px; line-height: 1;
     }
 
     .manual-anthem .flag {
-      width: 20px;
-      height: 14px;
-      flex-shrink: 0;
+      width: 20px; height: 14px; flex-shrink: 0;
       background: linear-gradient(
-        to bottom,
-        #ed2939 50%,
-        #fff 50%
+        to bottom, #ed2939 50%, #fff 50%
       );
-      border: 1px solid rgba(255, 255, 255, .7);
+      border: 1px solid rgba(255,255,255,.7);
     }
 
     .bar {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      position: absolute; bottom: 12px; left: 50%;
+      transform: translateX(-50%); z-index: 10;
+      display: flex; align-items: center; gap: 10px;
       max-width: calc(100% - 24px);
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, .8);
-      font-size: 13px;
-      opacity: .2;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(0,0,0,.8);
+      font-size: 13px; opacity: .2;
       transition: opacity .2s;
     }
 
     .bar:hover,
-    .bar:focus-within {
-      opacity: 1;
-    }
+    .bar:focus-within { opacity: 1; }
 
     #status {
-      max-width: 260px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      max-width: 260px; overflow: hidden;
+      text-overflow: ellipsis; white-space: nowrap;
     }
 
     @media (max-width: 700px) {
       .sidebar {
-        width: 180px;
-        padding: 18px 12px;
-        gap: 24px;
+        width: 180px; padding: 18px 12px; gap: 24px;
       }
 
-      .identity {
-        align-items: flex-start;
-      }
-
-      .pln-logo {
-        width: 38px;
-        height: 38px;
-      }
-
-      .identity h1 {
-        font-size: .9rem;
-      }
-
-      .identity p {
-        font-size: .75rem;
-      }
-
-      #clock {
-        font-size: 1.65rem;
-      }
-
-      #status {
-        display: none;
-      }
-
-      .bar {
-        gap: 5px;
-        padding: 8px;
-      }
-
-      button {
-        padding: 4px 6px;
-        font-size: 12px;
-      }
-
-      .manual-anthem {
-        width: 58px;
-        height: 34px;
-      }
+      .identity { align-items: flex-start; }
+      .pln-logo { width: 38px; height: 38px; }
+      .identity h1 { font-size: .9rem; }
+      .identity p { font-size: .75rem; }
+      #clock { font-size: 1.65rem; }
+      #status { display: none; }
+      .bar { gap: 5px; padding: 8px; }
+      button { padding: 4px 6px; font-size: 12px; }
+      .manual-anthem { width: 58px; height: 34px; }
     }
   </style>
 </head>
@@ -553,13 +429,8 @@
   <main class="viewer">
     <div id="slide-container" aria-label="Slideshow"></div>
 
-    <div
-      id="anthem-overlay"
-      class="anthem-overlay"
-      hidden
-      role="dialog"
-      aria-label="Video Indonesia Raya"
-    >
+    <div id="anthem-overlay" class="anthem-overlay" hidden
+         role="dialog" aria-label="Video Indonesia Raya">
       <div id="anthem-video" class="anthem-video">
         <div id="anthem-player"></div>
       </div>
@@ -573,13 +444,9 @@
           Putar dengan suara
         </button>
 
-        <a
-          id="anthem-link"
-          href="https://www.youtube.com/watch?v=pNhBvOHCvCI"
-          target="_blank"
-          rel="noopener noreferrer"
-          hidden
-        >
+        <a id="anthem-link"
+           href="https://www.youtube.com/watch?v=pNhBvOHCvCI"
+           target="_blank" rel="noopener noreferrer" hidden>
           Buka di YouTube ↗
         </a>
 
@@ -608,11 +475,9 @@
     </div>
 
     <header class="identity">
-      <img
-        class="pln-logo"
-        src="https://upload.wikimedia.org/wikipedia/commons/3/30/Logo_PLN_%28cropped%29.svg"
-        alt="Logo PLN"
-      >
+      <img class="pln-logo"
+           src="https://upload.wikimedia.org/wikipedia/commons/3/30/Logo_PLN_%28cropped%29.svg"
+           alt="Logo PLN">
 
       <div>
         <h1>WORKING SPACE RISTEK TND</h1>
@@ -633,16 +498,22 @@
       <div id="weather-temperature">—</div>
       <div id="weather-rain">Peluang hujan: —</div>
       <div id="weather-location">Jakarta</div>
+
+      <div class="hourly-heading">
+        Peluang hujan per jam · 12 jam ke depan
+      </div>
+
+      <div id="weather-hourly" class="hourly-list"
+           role="list" aria-label="Peluang hujan per jam WIB">
+        <p>Memuat prakiraan per jam...</p>
+      </div>
+
       <div id="weather-updated"></div>
     </section>
 
-    <button
-      id="anthem-manual"
-      class="manual-anthem"
-      type="button"
-      aria-label="Putar Indonesia Raya"
-      title="Putar Indonesia Raya"
-    >
+    <button id="anthem-manual" class="manual-anthem" type="button"
+            aria-label="Putar Indonesia Raya"
+            title="Putar Indonesia Raya">
       <span class="play-symbol" aria-hidden="true">▶</span>
       <span class="flag" aria-hidden="true"></span>
     </button>
@@ -691,7 +562,6 @@
     const slideContainer =
       document.getElementById("slide-container");
 
-    // Setiap posisi slide menyimpan iframe-nya sendiri.
     const slideFrames =
       Array(slides.length).fill(null);
 
@@ -719,12 +589,9 @@
         paused ||
         anthemActive ||
         slides.length === 0
-      ) {
-        return;
-      }
+      ) return;
 
       timerStartedAt = Date.now();
-
       timer = setTimeout(
         () => showSlide(index + 1),
         remainingMs
@@ -732,20 +599,15 @@
     }
 
     function showSlide(i) {
-      if (slides.length === 0) {
-        return;
-      }
+      if (slides.length === 0) return;
 
       index =
         (i + slides.length) % slides.length;
 
       const slide = slides[index];
 
-      // Iframe lain disembunyikan, tetapi tetap berada di DOM.
       slideFrames.forEach((frame, frameIndex) => {
-        if (!frame) {
-          return;
-        }
+        if (!frame) return;
 
         const active =
           frameIndex === index;
@@ -761,7 +623,6 @@
         );
       });
 
-      // URL hanya dimuat ketika slide dikunjungi pertama kali.
       if (!slideFrames[index]) {
         const frame =
           document.createElement("iframe");
@@ -785,7 +646,7 @@
         slideFrames[index] = frame;
         slideContainer.appendChild(frame);
 
-        // Baris ini hanya berjalan sekali untuk setiap slide.
+        // URL dimuat satu kali pada kunjungan pertama.
         frame.src = slide.url;
       }
 
@@ -848,9 +709,7 @@
     );
 
     function showAnthemFallback(message) {
-      if (!anthemActive) {
-        return;
-      }
+      if (!anthemActive) return;
 
       anthemMessage.textContent = message;
       anthemPlayButton.hidden = !youtubePlayer;
@@ -862,9 +721,7 @@
         !anthemActive ||
         !youtubeReady ||
         youtubePlayer
-      ) {
-        return;
-      }
+      ) return;
 
       youtubePlayer =
         new YT.Player("anthem-player", {
@@ -889,9 +746,7 @@
             },
 
             onStateChange(event) {
-              if (!anthemActive) {
-                return;
-              }
+              if (!anthemActive) return;
 
               if (
                 event.data ===
@@ -953,9 +808,7 @@
           !manual &&
           anthemPlayedDate === dateKey
         )
-      ) {
-        return;
-      }
+      ) return;
 
       try {
         if (
@@ -963,9 +816,7 @@
           localStorage.getItem(
             anthemStorageKey
           ) === dateKey
-        ) {
-          return;
-        }
+        ) return;
 
         localStorage.setItem(
           anthemStorageKey,
@@ -1012,9 +863,7 @@
     }
 
     function finishAnthem() {
-      if (!anthemActive) {
-        return;
-      }
+      if (!anthemActive) return;
 
       anthemActive = false;
       clearTimeout(anthemWatchdog);
@@ -1034,9 +883,7 @@
     }
 
     anthemPlayButton.onclick = () => {
-      if (!youtubePlayer) {
-        return;
-      }
+      if (!youtubePlayer) return;
 
       youtubePlayer.unMute();
       youtubePlayer.playVideo();
@@ -1192,18 +1039,14 @@
           61, 63, 65, 66, 67,
           80, 81, 82
         ].includes(code)
-      ) {
-        return "Hujan";
-      }
+      ) return "Hujan";
 
       if (
         [
           71, 73, 75, 77,
           85, 86
         ].includes(code)
-      ) {
-        return "Salju";
-      }
+      ) return "Salju";
 
       if ([95, 96, 99].includes(code)) {
         return "Badai petir";
@@ -1225,59 +1068,44 @@
           61, 63, 65, 66, 67,
           80, 81, 82
         ].includes(code)
-      ) {
-        return "theme-rain";
-      }
+      ) return "theme-rain";
 
       if (
         [
           71, 73, 75, 77,
           85, 86
         ].includes(code)
-      ) {
-        return "theme-snow";
-      }
+      ) return "theme-snow";
 
       return "theme-cloudy";
     }
 
     async function updateWeather() {
       const condition =
-        document.getElementById(
-          "weather-condition"
-        );
-
+        document.getElementById("weather-condition");
       const temperature =
-        document.getElementById(
-          "weather-temperature"
-        );
-
+        document.getElementById("weather-temperature");
       const rain =
-        document.getElementById(
-          "weather-rain"
-        );
-
+        document.getElementById("weather-rain");
       const updated =
-        document.getElementById(
-          "weather-updated"
-        );
+        document.getElementById("weather-updated");
+      const hourlyList =
+        document.getElementById("weather-hourly");
 
       document.getElementById(
         "weather-location"
-      ).textContent =
-        weatherLocation.name;
+      ).textContent = weatherLocation.name;
 
-      const params =
-        new URLSearchParams({
-          latitude:
-            weatherLocation.latitude,
-          longitude:
-            weatherLocation.longitude,
-          daily:
-            "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-          timezone: timeZone,
-          forecast_days: 1
-        });
+      const params = new URLSearchParams({
+        latitude: weatherLocation.latitude,
+        longitude: weatherLocation.longitude,
+        daily:
+          "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+        hourly: "precipitation_probability",
+        forecast_hours: 12,
+        timezone: timeZone,
+        forecast_days: 1
+      });
 
       try {
         const response = await fetch(
@@ -1285,9 +1113,7 @@
         );
 
         if (!response.ok) {
-          throw new Error(
-            `HTTP ${response.status}`
-          );
+          throw new Error(`HTTP ${response.status}`);
         }
 
         const data = await response.json();
@@ -1308,9 +1134,7 @@
         }
 
         condition.textContent =
-          describeWeather(
-            daily.weather_code?.[0]
-          );
+          describeWeather(daily.weather_code?.[0]);
 
         sidebar.classList.remove(
           "theme-clear",
@@ -1323,9 +1147,7 @@
         );
 
         sidebar.classList.add(
-          skyTheme(
-            daily.weather_code?.[0]
-          )
+          skyTheme(daily.weather_code?.[0])
         );
 
         temperature.textContent =
@@ -1336,21 +1158,112 @@
           )}°C`;
 
         const chance =
-          daily
-            .precipitation_probability_max?.[0];
+          daily.precipitation_probability_max?.[0];
 
         rain.textContent =
           Number.isFinite(chance)
             ? `Peluang hujan maks.: ${Math.round(chance)}%`
             : "Peluang hujan: tidak tersedia";
 
+        const times = data.hourly?.time;
+        const chances =
+          data.hourly?.precipitation_probability;
+
+        hourlyList.replaceChildren();
+
+        if (
+          !Array.isArray(times) ||
+          !Array.isArray(chances) ||
+          times.length !== chances.length ||
+          times.length === 0
+        ) {
+          hourlyList.textContent =
+            "Prakiraan per jam tidak tersedia";
+        } else {
+          const fragment =
+            document.createDocumentFragment();
+
+          let tomorrowMarked = false;
+
+          times.forEach((time, hourIndex) => {
+            const nextDay =
+              time.slice(0, 10) !== daily.time[0];
+
+            if (nextDay && !tomorrowMarked) {
+              const label =
+                document.createElement("div");
+
+              label.className = "hourly-tomorrow";
+              label.textContent = "Besok (WIB)";
+              fragment.appendChild(label);
+              tomorrowMarked = true;
+            }
+
+            const value = chances[hourIndex];
+            const valid = Number.isFinite(value);
+
+            const probability = valid
+              ? Math.max(
+                  0,
+                  Math.min(100, Math.round(value))
+                )
+              : 0;
+
+            const row =
+              document.createElement("div");
+            row.className = "hourly-row";
+            row.setAttribute("role", "listitem");
+
+            const hour =
+              document.createElement("time");
+            hour.dateTime = time;
+            hour.textContent =
+              time.slice(11, 16);
+
+            const track =
+              document.createElement("span");
+            track.className = "hourly-track";
+            track.setAttribute(
+              "aria-hidden",
+              "true"
+            );
+
+            const fill =
+              document.createElement("span");
+            fill.className = "hourly-fill";
+            fill.style.width =
+              `${probability}%`;
+            track.appendChild(fill);
+
+            const percentage =
+              document.createElement("strong");
+            percentage.textContent =
+              valid
+                ? `${probability}%`
+                : "—";
+
+            row.append(
+              hour,
+              track,
+              percentage
+            );
+
+            fragment.appendChild(row);
+          });
+
+          hourlyList.appendChild(fragment);
+        }
+
         updated.textContent =
-          "Prakiraan untuk hari ini (WIB)";
+          "Prakiraan WIB · diperbarui tiap 15 menit";
       } catch (error) {
         condition.textContent =
           "Prakiraan tidak tersedia";
         temperature.textContent = "—";
-        rain.textContent = "Peluang hujan: —";
+        rain.textContent =
+          "Peluang hujan: —";
+        hourlyList.textContent =
+          "Prakiraan per jam tidak tersedia";
         updated.textContent =
           "Periksa koneksi internet";
 
@@ -1364,8 +1277,7 @@
     if (slides.length > 0) {
       showSlide(0);
     } else {
-      status.textContent =
-        "Belum ada slide";
+      status.textContent = "Belum ada slide";
 
       document.querySelectorAll(
         ".bar button"
