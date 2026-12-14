@@ -444,7 +444,8 @@
       <div id="weather-condition">Memuat prakiraan...</div>
       <div id="weather-temperature">—</div>
       <div id="weather-rain">Peluang hujan: —</div>
-      <div class="hourly-heading">Peluang hujan per jam · 4 jam ke depan</div>
+      <div id="weather-location">Jakarta</div>
+      <div class="hourly-heading">Peluang hujan per jam · 3 jam ke depan</div>
       <div id="weather-hourly" role="list" aria-label="Peluang hujan per jam WIB">
         Memuat prakiraan per jam...
       </div>
@@ -807,7 +808,7 @@
         longitude: weatherLocation.longitude,
         daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
         hourly: "precipitation_probability",
-        forecast_hours: 4,
+        forecast_hours: 3,
         timezone: timeZone
       });
 
